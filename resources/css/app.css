@@ -1,0 +1,479 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Internal Tailwind defaults. Customize colors using the named screen settings below. */
+:root {
+    --palette-indigo-50: #eff9ff;
+    --palette-indigo-100: #d9f0ff;
+    --palette-indigo-200: #b8e4ff;
+    --palette-indigo-300: #80ceff;
+    --palette-indigo-400: #40b4ff;
+    --palette-indigo-500: #0099ff;
+    --palette-indigo-600: #007acc;
+    --palette-indigo-700: #0066aa;
+    --palette-indigo-800: #005588;
+    --palette-indigo-900: #06466f;
+    --palette-indigo-950: #062d49;
+
+    --palette-violet-50: #f1f9ff;
+    --palette-violet-100: #dff2ff;
+    --palette-violet-200: #c2e8ff;
+    --palette-violet-300: #91d6ff;
+    --palette-violet-400: #59bfff;
+    --palette-violet-500: #20a7ff;
+    --palette-violet-600: #0088e5;
+    --palette-violet-700: #006fbd;
+    --palette-violet-800: #075b96;
+    --palette-violet-900: #0b4a75;
+    --palette-violet-950: #082f4b;
+
+    /* TITLE SCREEN: edit these values to recolor the public landing page. */
+    --title-screen-background-color: #fdfdfe;
+    --title-screen-upper-right-glow-color: #0099ff18;
+    --title-screen-bottom-left-glow-color: #0099ff12;
+    --title-screen-grid-line-color: #007acc0b;
+    --title-screen-orb-highlight-color: #0099ff66;
+    --title-screen-orb-edge-color: #0099ff26;
+    --title-screen-orbit-dot-color: #0099ff;
+    --title-screen-orbit-dot-glow-color: #0099ff50;
+    --title-screen-orbit-ring-color: #007acc20;
+    --title-screen-inner-orbit-ring-color: #0099ff14;
+    --title-screen-orbit-ring-glow-color: #0099ff1a;
+    --title-screen-logo-glow-color: #0099ff20;
+    --title-screen-online-indicator-glow-color: #34d39999;
+    --title-screen-start-button-shadow-color: #d8432e40;
+    --title-screen-start-button-color: #d8432e;
+    --title-screen-start-button-hover-color: #b83224;
+    --title-screen-start-button-focus-ring-color: #0099ff80;
+    --title-screen-logo-background-color: #0099ff14;
+    --title-screen-logo-border-color: #0099ff40;
+    --title-screen-logo-text-color: #007acc;
+    --title-screen-badge-background-color: #0099ff0a;
+    --title-screen-badge-border-color: #0099ff30;
+    --title-screen-badge-text-color: #0066aa;
+    --title-screen-heading-highlight-start-color: #007acc;
+    --title-screen-heading-highlight-middle-color: #0099ff;
+    --title-screen-heading-highlight-end-color: #20a7ff;
+    --title-screen-illustration-glow-color: #0099ff16;
+    --title-screen-illustration-panel-shadow-color: #075b9626;
+    --title-screen-illustration-icon-background-color: #0099ff12;
+    --title-screen-illustration-icon-text-color: #007acc;
+    --title-screen-illustration-number-accent-color: #007acc;
+    --title-screen-illustration-divider-color: #007acc80;
+    --title-screen-register-button-focus-ring-color: #0099ff80;
+
+    /* LOGIN SCREEN: edit only the login page controls and background here. */
+    --login-screen-background-color: #eff9ff;
+    --login-card-background-color: #fdfdfe;
+    --login-card-border-color: #cdeaff;
+    --login-card-shadow-color: #007acc20;
+    --login-logo-gradient-start-color: #0099ff;
+    --login-logo-gradient-end-color: #007acc;
+    --login-logo-shadow-color: #0099ff35;
+    --login-input-focus-ring-color: #0099ff33;
+    --login-input-focus-border-color: #0099ff;
+    --login-link-color: #007acc;
+    --login-link-hover-color: #005588;
+    --login-checkbox-selected-color: #0099ff;
+    --login-checkbox-focus-ring-color: #0099ff4d;
+    --login-submit-button-color: #d8432e;
+    --login-submit-button-hover-color: #b83224;
+    --login-submit-button-active-color: #982b20;
+    --login-submit-button-focus-ring-color: #d8432e80;
+    --login-submit-button-shadow-color: #d8432e30;
+
+    /* REGISTER SCREEN: these are separate from the login page settings above. */
+    --register-screen-background-color: #eff9ff;
+    --register-card-background-color: #fdfdfe;
+    --register-card-border-color: #cdeaff;
+    --register-card-shadow-color: #007acc20;
+    --register-logo-gradient-start-color: #0099ff;
+    --register-logo-gradient-end-color: #007acc;
+    --register-logo-shadow-color: #0099ff35;
+    --register-input-focus-ring-color: #0099ff33;
+    --register-input-focus-border-color: #0099ff;
+    --register-link-color: #007acc;
+    --register-link-hover-color: #005588;
+    --register-submit-button-color: #d8432e;
+    --register-submit-button-hover-color: #b83224;
+    --register-submit-button-active-color: #982b20;
+    --register-submit-button-focus-ring-color: #d8432e80;
+    --register-submit-button-shadow-color: #d8432e30;
+
+    /* DASHBOARD: edit only the signed-in product management page colors here. */
+    --dashboard-page-background-color: #f3faff;
+    --dashboard-logo-gradient-start-color: #0099ff;
+    --dashboard-logo-gradient-end-color: #007acc;
+    --dashboard-logo-shadow-color: #0099ff30;
+    --dashboard-brand-subtitle-color: #007acc;
+    --dashboard-user-avatar-background-color: #d9f0ff;
+    --dashboard-user-avatar-text-color: #0066aa;
+    --dashboard-user-avatar-border-color: #b8e4ff;
+    --dashboard-navigation-active-background-color: #d9f0ff;
+    --dashboard-navigation-active-text-color: #0066aa;
+    --dashboard-product-icon-background-color: #eff9ff;
+    --dashboard-product-icon-color: #007acc;
+    --dashboard-active-tab-label-color: #0066aa;
+    --dashboard-primary-action-button-color: #d8432e;
+    --dashboard-primary-action-button-hover-color: #b83224;
+    --dashboard-primary-action-button-shadow-color: #d8432e30;
+    --dashboard-product-active-badge-background-color: #d9f0ff;
+    --dashboard-product-active-badge-text-color: #0066aa;
+    --dashboard-product-price-color: #0066aa;
+    --dashboard-form-input-focus-ring-color: #0099ff33;
+    --dashboard-form-input-focus-border-color: #0099ff;
+    --dashboard-detail-icon-background-color: #eff9ff;
+    --dashboard-detail-icon-color: #007acc;
+    --dashboard-detail-price-color: #0066aa;
+    --dashboard-text-selection-background-color: #0099ff;
+}
+
+.login-screen {
+    background-color: var(--login-screen-background-color);
+}
+
+.register-screen {
+    background-color: var(--register-screen-background-color);
+}
+
+.dashboard-screen {
+    background-color: var(--dashboard-page-background-color);
+}
+
+.dashboard-screen .bg-white {
+    background-color: #fdfdfe;
+}
+
+.title-orb-surface {
+    background: radial-gradient(
+        circle at 32% 28%,
+        var(--title-screen-orb-highlight-color),
+        var(--title-screen-orb-edge-color) 36%,
+        transparent 72%
+    );
+}
+
+.title-orb-dot {
+    background-color: var(--title-screen-orbit-dot-color);
+    box-shadow: 0 0 24px 6px var(--title-screen-orbit-dot-glow-color);
+}
+
+.title-orb-core {
+    border-color: var(--title-screen-orbit-ring-color);
+    box-shadow: 0 0 100px 20px var(--title-screen-orbit-ring-glow-color);
+}
+
+.title-online-indicator {
+    box-shadow: 0 0 12px var(--title-screen-online-indicator-glow-color);
+}
+
+.title-start-button {
+    background-color: var(--title-screen-start-button-color);
+    box-shadow: 0 10px 35px var(--title-screen-start-button-shadow-color);
+}
+
+.title-start-button:hover {
+    background-color: var(--title-screen-start-button-hover-color);
+}
+
+.title-start-button:focus-visible {
+    --tw-ring-color: var(--title-screen-start-button-focus-ring-color);
+}
+
+.title-register-button:focus-visible {
+    --tw-ring-color: var(--title-screen-register-button-focus-ring-color);
+}
+
+.title-orbit-ring {
+    border-color: var(--title-screen-orbit-ring-color);
+}
+
+.title-orbit-inner-ring {
+    border-color: var(--title-screen-inner-orbit-ring-color);
+}
+
+.title-brand-mark {
+    background-color: var(--title-screen-logo-background-color);
+    border-color: var(--title-screen-logo-border-color);
+    color: var(--title-screen-logo-text-color);
+    box-shadow: 0 0 28px var(--title-screen-logo-glow-color);
+}
+
+.title-intro-badge {
+    background-color: var(--title-screen-badge-background-color);
+    border-color: var(--title-screen-badge-border-color);
+    color: var(--title-screen-badge-text-color);
+}
+
+.title-heading-highlight {
+    background-image: linear-gradient(
+        to right,
+        var(--title-screen-heading-highlight-start-color),
+        var(--title-screen-heading-highlight-middle-color),
+        var(--title-screen-heading-highlight-end-color)
+    );
+}
+
+.title-illustration-glow {
+    background-color: var(--title-screen-illustration-glow-color);
+}
+
+.title-illustration-panel {
+    box-shadow: 0 25px 50px -12px var(--title-screen-illustration-panel-shadow-color);
+}
+
+.title-illustration-icon {
+    background-color: var(--title-screen-illustration-icon-background-color);
+    color: var(--title-screen-illustration-icon-text-color);
+}
+
+.title-illustration-number-accent {
+    color: var(--title-screen-illustration-number-accent-color);
+}
+
+.title-illustration-divider {
+    color: var(--title-screen-illustration-divider-color);
+}
+
+.login-card,
+.register-card {
+    background-color: var(--auth-card-background-color);
+    border-color: var(--auth-card-border-color);
+    box-shadow: 0 20px 25px -5px var(--auth-card-shadow-color),
+        0 8px 10px -6px var(--auth-card-shadow-color);
+}
+
+.login-screen {
+    --auth-card-background-color: var(--login-card-background-color);
+    --auth-card-border-color: var(--login-card-border-color);
+    --auth-card-shadow-color: var(--login-card-shadow-color);
+}
+
+.register-screen {
+    --auth-card-background-color: var(--register-card-background-color);
+    --auth-card-border-color: var(--register-card-border-color);
+    --auth-card-shadow-color: var(--register-card-shadow-color);
+}
+
+.login-logo,
+.register-logo {
+    background-image: linear-gradient(
+        to top right,
+        var(--auth-logo-gradient-start-color),
+        var(--auth-logo-gradient-end-color)
+    );
+    box-shadow: 0 10px 15px -3px var(--auth-logo-shadow-color);
+}
+
+.login-screen {
+    --auth-logo-gradient-start-color: var(--login-logo-gradient-start-color);
+    --auth-logo-gradient-end-color: var(--login-logo-gradient-end-color);
+    --auth-logo-shadow-color: var(--login-logo-shadow-color);
+}
+
+.register-screen {
+    --auth-logo-gradient-start-color: var(--register-logo-gradient-start-color);
+    --auth-logo-gradient-end-color: var(--register-logo-gradient-end-color);
+    --auth-logo-shadow-color: var(--register-logo-shadow-color);
+}
+
+.login-link,
+.register-link {
+    color: var(--auth-link-color);
+}
+
+.login-link:hover,
+.register-link:hover {
+    color: var(--auth-link-hover-color);
+}
+
+.login-screen {
+    --auth-link-color: var(--login-link-color);
+    --auth-link-hover-color: var(--login-link-hover-color);
+}
+
+.register-screen {
+    --auth-link-color: var(--register-link-color);
+    --auth-link-hover-color: var(--register-link-hover-color);
+}
+
+.login-input:focus,
+.register-input:focus {
+    background-color: white;
+    border-color: var(--auth-input-focus-border-color);
+    box-shadow: 0 0 0 2px var(--auth-input-focus-ring-color);
+}
+
+.login-screen {
+    --auth-input-focus-ring-color: var(--login-input-focus-ring-color);
+    --auth-input-focus-border-color: var(--login-input-focus-border-color);
+}
+
+.register-screen {
+    --auth-input-focus-ring-color: var(--register-input-focus-ring-color);
+    --auth-input-focus-border-color: var(--register-input-focus-border-color);
+}
+
+.login-checkbox {
+    accent-color: var(--login-checkbox-selected-color);
+}
+
+.login-checkbox:focus {
+    box-shadow: 0 0 0 2px var(--login-checkbox-focus-ring-color);
+}
+
+.login-submit-button,
+.register-submit-button {
+    background-color: var(--auth-submit-button-color);
+    box-shadow: 0 4px 6px -1px var(--auth-submit-button-shadow-color);
+}
+
+.login-submit-button:hover,
+.register-submit-button:hover {
+    background-color: var(--auth-submit-button-hover-color);
+    box-shadow: 0 10px 15px -3px var(--auth-submit-button-shadow-color);
+}
+
+.login-submit-button:active,
+.register-submit-button:active {
+    background-color: var(--auth-submit-button-active-color);
+}
+
+.login-submit-button:focus,
+.register-submit-button:focus {
+    box-shadow: 0 0 0 2px var(--auth-submit-button-focus-ring-color);
+}
+
+.login-screen {
+    --auth-submit-button-color: var(--login-submit-button-color);
+    --auth-submit-button-hover-color: var(--login-submit-button-hover-color);
+    --auth-submit-button-active-color: var(--login-submit-button-active-color);
+    --auth-submit-button-focus-ring-color: var(--login-submit-button-focus-ring-color);
+    --auth-submit-button-shadow-color: var(--login-submit-button-shadow-color);
+}
+
+.register-screen {
+    --auth-submit-button-color: var(--register-submit-button-color);
+    --auth-submit-button-hover-color: var(--register-submit-button-hover-color);
+    --auth-submit-button-active-color: var(--register-submit-button-active-color);
+    --auth-submit-button-focus-ring-color: var(--register-submit-button-focus-ring-color);
+    --auth-submit-button-shadow-color: var(--register-submit-button-shadow-color);
+}
+
+.dashboard-screen {
+    --dashboard-action-button-color: var(--dashboard-primary-action-button-color);
+    --dashboard-action-button-hover-color: var(--dashboard-primary-action-button-hover-color);
+    --dashboard-action-button-shadow-color: var(--dashboard-primary-action-button-shadow-color);
+    --dashboard-form-focus-ring-color: var(--dashboard-form-input-focus-ring-color);
+    --dashboard-form-focus-border-color: var(--dashboard-form-input-focus-border-color);
+    --dashboard-header-logo-start-color: var(--dashboard-logo-gradient-start-color);
+    --dashboard-header-logo-end-color: var(--dashboard-logo-gradient-end-color);
+}
+
+.dashboard-screen ::selection {
+    background-color: var(--dashboard-text-selection-background-color);
+    color: white;
+}
+
+.dashboard-header-logo {
+    background-image: linear-gradient(
+        to top right,
+        var(--dashboard-header-logo-start-color),
+        var(--dashboard-header-logo-end-color)
+    );
+    box-shadow: 0 4px 6px -1px var(--dashboard-logo-shadow-color);
+}
+
+.dashboard-header-subtitle {
+    color: var(--dashboard-brand-subtitle-color);
+}
+
+.dashboard-user-avatar {
+    background-color: var(--dashboard-user-avatar-background-color);
+    border-color: var(--dashboard-user-avatar-border-color);
+    color: var(--dashboard-user-avatar-text-color);
+}
+
+.dashboard-navigation-active {
+    background-color: var(--dashboard-navigation-active-background-color);
+    color: var(--dashboard-navigation-active-text-color);
+}
+
+.dashboard-product-icon,
+.dashboard-detail-icon {
+    background-color: var(--dashboard-product-icon-background-color);
+    color: var(--dashboard-product-icon-color);
+}
+
+.dashboard-active-tab-label,
+.dashboard-product-price {
+    color: var(--dashboard-active-tab-label-color);
+}
+
+.dashboard-primary-action {
+    background-color: var(--dashboard-action-button-color);
+    box-shadow: 0 4px 6px -1px var(--dashboard-action-button-shadow-color);
+}
+
+.dashboard-primary-action:hover {
+    background-color: var(--dashboard-action-button-hover-color);
+}
+
+.dashboard-active-product-badge {
+    background-color: var(--dashboard-product-active-badge-background-color);
+    color: var(--dashboard-product-active-badge-text-color);
+}
+
+.dashboard-form-input:focus {
+    border-color: var(--dashboard-form-focus-border-color);
+    box-shadow: 0 0 0 2px var(--dashboard-form-focus-ring-color);
+}
+
+.dashboard-detail-icon {
+    background-color: var(--dashboard-detail-icon-background-color);
+    color: var(--dashboard-detail-icon-color);
+}
+
+.dashboard-detail-price {
+    color: var(--dashboard-detail-price-color);
+}
+
+@theme inline {
+    --color-indigo-50: var(--palette-indigo-50);
+    --color-indigo-100: var(--palette-indigo-100);
+    --color-indigo-200: var(--palette-indigo-200);
+    --color-indigo-300: var(--palette-indigo-300);
+    --color-indigo-400: var(--palette-indigo-400);
+    --color-indigo-500: var(--palette-indigo-500);
+    --color-indigo-600: var(--palette-indigo-600);
+    --color-indigo-700: var(--palette-indigo-700);
+    --color-indigo-800: var(--palette-indigo-800);
+    --color-indigo-900: var(--palette-indigo-900);
+    --color-indigo-950: var(--palette-indigo-950);
+
+    --color-violet-50: var(--palette-violet-50);
+    --color-violet-100: var(--palette-violet-100);
+    --color-violet-200: var(--palette-violet-200);
+    --color-violet-300: var(--palette-violet-300);
+    --color-violet-400: var(--palette-violet-400);
+    --color-violet-500: var(--palette-violet-500);
+    --color-violet-600: var(--palette-violet-600);
+    --color-violet-700: var(--palette-violet-700);
+    --color-violet-800: var(--palette-violet-800);
+    --color-violet-900: var(--palette-violet-900);
+    --color-violet-950: var(--palette-violet-950);
+}
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+[x-cloak] {
+    display: none !important;
+}
