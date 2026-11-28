@@ -101,7 +101,6 @@ Setelah menjalankan `php artisan migrate --seed`, akun berikut tersedia untuk lo
 
 | Peran | Email | Password |
 | :--- | :--- | :--- |
-| Administrator | `admin@example.com` | `password123` |
 | Staff Pengguna | `user@example.com` | `password123` |
 
 > Segera ubah atau hapus kredensial demo ini sebelum men-deploy aplikasi ke lingkungan produksi.
